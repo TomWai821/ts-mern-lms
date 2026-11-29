@@ -21,3 +21,9 @@ backend/coverage
 
 # JSON files
 compass-connections.json
+
+# Copilot local memory
+.github/copilot-memories.jsonl
+**/copilot-memory.jsonl
+**/copilot-memories.jsonl
+.copilot/
