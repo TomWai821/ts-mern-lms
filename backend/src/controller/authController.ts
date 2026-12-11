@@ -63,7 +63,7 @@ type UserDataType = {user: {_id: Schema.Types.ObjectId;}}
 
 const CookieAuthTokenHandler = async (res: Response, data: UserDataType, stayLogin: boolean = false) => 
 {
-    const cookieAge = stayLogin ? 7 * 24 * 60 * 60 * 1000 : 60 * 60 * 1000;
+    const cookieAge = stayLogin ? 7 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
 
     const authToken: string = await jwtSign(data);
 
