@@ -41,6 +41,7 @@ export interface ActionTableCellInterface extends UserActionTableCellInterface
     searchBook?: BookSearchInterface;
     setSearchUserData?: (data: { username: string, role: string, status: string, gender: string }) => void;
     searchUserData?: { username: string, role: string, status: string, gender: string };
+    searchSuspendUser?: (data: { username: string, role: string, status: string, gender: string }) => Promise<void>;
 }
 
 export interface RecordTableCellInterface 

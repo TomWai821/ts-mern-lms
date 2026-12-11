@@ -12,7 +12,11 @@ export const useLoanBookAction = () =>
     const { isAdmin } = useAuthContext();
     const { MutationFeedback, executeMutationAndSync } = useMutation();
 
-    const syncTasks = [() => refreshBooks("LoanBook", isAdmin)];
+    const syncTasks = 
+    [
+        () => refreshBooks("AllBook", isAdmin),
+        () => refreshBooks("LoanBook", isAdmin)
+    ];
 
     const SelfLoanBook = async (bookID:string) => 
     {

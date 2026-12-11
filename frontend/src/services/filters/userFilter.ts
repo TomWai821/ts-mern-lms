@@ -32,11 +32,17 @@ export const useUserFilter = (tabValue:number) =>
     }
     ,[tabValue, searchUserData, modifyUsers])
 
+    const SearchSuspendUser = useCallback(async(searchData: typeof searchUserData) =>
+    {
+        const result = await fetchSuspendUserWithFilter(searchData) as UserResultDataInterface[];
+        modifyUsers({type: "SET_SUSPEND_USER", payload: result});
+    }, [modifyUsers]);
+
     const resetFilter = useCallback(() => 
     {
         setSearchUserData(defaultValue);
         refreshUsers(TableName[tabValue], isAdmin, isLoggedIn, isAuthLoading);
     }, [tabValue, isAdmin, isAuthLoading, isLoggedIn, refreshUsers]);
 
-    return { searchUserData, setSearchUserData, onChange, SearchUser, resetFilter };
+    return { searchUserData, setSearchUserData, onChange, SearchUser, SearchSuspendUser, resetFilter };
 }

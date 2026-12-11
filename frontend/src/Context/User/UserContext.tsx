@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from "react";
+import { createContext, FC, useCallback, useContext } from "react";
 
 // Models
 import { DetailsInterfaceForSuspend, UserResultDataInterface } from "../../Model/ResultModel";
@@ -27,7 +27,12 @@ export const UserProvider: FC<ChildProps> = ({ children }) =>
     const userData = [state.AllUser, state.SuspendUser];
     useWebSocket(dispatch, UserRecordwsEventToActionMap);
 
-    const initUsers = async (isAdmin: boolean, isLoggedin:boolean) => 
+    const modifyUsers = useCallback((action: UserAction | SuspendUserAction) =>
+    {
+        dispatch(action);
+    }, [dispatch]);
+
+    const initUsers = useCallback(async (isAdmin: boolean, isLoggedin:boolean) =>
     {
         const [Users, SuspendUsers] = await Promise.allSettled([fetchUsers(isAdmin), fetchSuspendUser(isLoggedin)]);
 
@@ -43,9 +48,9 @@ export const UserProvider: FC<ChildProps> = ({ children }) =>
         {
             modifyUsers({ type: "SET_SUSPEND_USER", payload: SuspendUsersResult });
         }
-    }
+    }, [modifyUsers]);
 
-    const refreshUsers = async (type: string, isAdmin: boolean, isLoggedin:boolean) => 
+    const refreshUsers = useCallback(async (type: string, isAdmin: boolean, isLoggedin:boolean) =>
     {
         switch(type)
         {
@@ -60,12 +65,7 @@ export const UserProvider: FC<ChildProps> = ({ children }) =>
                 break;
         }
 
-    }
-
-    const modifyUsers = (action: UserAction | SuspendUserAction) => 
-    {
-        dispatch(action);
-    }
+    }, [modifyUsers]);
         
     return (
         <UserContext.Provider value={{ userData, initUsers, refreshUsers, modifyUsers }}>

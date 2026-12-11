@@ -11,11 +11,11 @@ const SuspendedUserTable = lazy(() => import("./SuspendUserTable"));
 
 const UserTabPanel:FC<UserDataTableInterface> = (userTableData) =>
 {
-    const {value, userData, paginationValue, changeValue, setSearchUserData, searchUserData} = userTableData
+    const {value, userData, paginationValue, changeValue, setSearchUserData, searchUserData, searchSuspendUser} = userTableData
 
     const UserRecordTables = 
     [
-        <AllUserTable key="all-users" userData={userData} value={value} paginationValue={paginationValue} changeValue={changeValue} setSearchUserData={setSearchUserData} searchUserData={searchUserData}/>,
+        <AllUserTable key="all-users" userData={userData} value={value} paginationValue={paginationValue} changeValue={changeValue} setSearchUserData={setSearchUserData} searchUserData={searchUserData} searchSuspendUser={searchSuspendUser}/>,
         <SuspendedUserTable key="suspended-users" userData={userData} value={value} paginationValue={paginationValue}/>
     ];
 

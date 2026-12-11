@@ -7,8 +7,6 @@ import TableCell from "@mui/material/TableCell/TableCell";
 
 import { useModal } from "../../../../Context/ModalContext";
 
-import { useUserContext } from "../../../../Context/User/UserContext";
-import { useAuthContext } from "../../../../Context/User/AuthContext";
 import { StatusDetection } from "../../../../Controller/OtherUsefulController";
 
 import { ImportantActionButtonSyntax } from "../../../../Data/Style";
@@ -23,9 +21,7 @@ import DeleteUserConfirmModal from "../modals/confirms/DeleteUserConfirmModal";
 
 const UserRecordAdminTableCell: FC<ActionTableCellInterface> = (tableCellData) =>
 {
-    const { value, Information, changeValue, setSearchUserData, searchUserData } = tableCellData;
-    const { refreshUsers } = useUserContext();
-    const { isAdmin, isLoggedIn, isAuthLoading } = useAuthContext();
+    const { value, Information, changeValue, setSearchUserData, searchSuspendUser } = tableCellData;
     const { handleOpen } = useModal();
 
     const userData = Information as UserResultDataInterface;
@@ -57,12 +53,12 @@ const UserRecordAdminTableCell: FC<ActionTableCellInterface> = (tableCellData) =
 
     const viewSuspendRecord = async () =>
     {
-        if (changeValue && setSearchUserData)
+        if (changeValue && setSearchUserData && searchSuspendUser)
         {
-            await refreshUsers("SuspendUser", isAdmin, isLoggedIn, isAuthLoading);
+            const suspendSearchData = { username: userData.username, role: "All", status: "All", gender: "All" };
+            setSearchUserData(suspendSearchData);
             changeValue("Tab", 1);
-            const currentSearchUserData = searchUserData ?? { username: "", role: "", status: "", gender: "" };
-            setSearchUserData({ ...currentSearchUserData, username: userData.username });
+            await searchSuspendUser(suspendSearchData);
         }
     };
 

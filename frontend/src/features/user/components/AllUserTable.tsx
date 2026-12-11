@@ -27,12 +27,13 @@ interface AllUserTableCellInterface
     changeValue: ((type: string, newValue: number) => void) | undefined;
     setSearchUserData: ((data: { username: string; role: string; status: string; gender: string; }) => void) | undefined;
     searchUserData: { username: string; role: string; status: string; gender: string; } | undefined;
+    searchSuspendUser: ((data: { username: string; role: string; status: string; gender: string; }) => Promise<void>) | undefined;
     paginationPageVariable : { paginationValue: number; page: number };
 }
 
 const AllUserTableCell = (propsData: AllUserTableCellInterface) =>
 {
-    const { paginatedData, TableName, value, changeValue, setSearchUserData, searchUserData, paginationPageVariable } = propsData;
+    const { paginatedData, TableName, value, changeValue, setSearchUserData, searchUserData, searchSuspendUser, paginationPageVariable } = propsData;
     const { isAdmin } = useAuthContext();
 
     return(
@@ -50,7 +51,7 @@ const AllUserTableCell = (propsData: AllUserTableCellInterface) =>
                     {isAdmin && 
                         (
                             <ActionTableCell value={value} TableName={TableName} Information={data} changeValue={changeValue as (type: string, newValue: number) => void} 
-                                setSearchUserData={setSearchUserData} searchUserData={searchUserData}/>
+                                setSearchUserData={setSearchUserData} searchUserData={searchUserData} searchSuspendUser={searchSuspendUser}/>
                         )
                     }
                 </TableRow>
@@ -62,7 +63,7 @@ const AllUserTableCell = (propsData: AllUserTableCellInterface) =>
 
 const AllUserTable:FC<UserDataTableInterface> = (DataForAllUserTable) => 
 {
-    const {value, userData, paginationValue, changeValue, setSearchUserData, searchUserData} = DataForAllUserTable;
+    const {value, userData, paginationValue, changeValue, setSearchUserData, searchUserData, searchSuspendUser} = DataForAllUserTable;
 
     const { paginatedData, getCountPage, handlePageChange, page } = usePaginationService<UserResultDataInterface>(userData[value] as UserResultDataInterface[], paginationValue);
     const paginationPageVariable = {paginationValue, page};
@@ -82,7 +83,7 @@ const AllUserTable:FC<UserDataTableInterface> = (DataForAllUserTable) =>
                 </TableHead>
 
                 <TableBody>
-                    {AllUserTableCell({paginatedData, TableName, value: value as number, changeValue, setSearchUserData, searchUserData, paginationPageVariable})}
+                    {AllUserTableCell({paginatedData, TableName, value: value as number, changeValue, setSearchUserData, searchUserData, searchSuspendUser, paginationPageVariable})}
                 </TableBody>
             </Table>
 

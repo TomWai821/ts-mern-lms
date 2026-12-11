@@ -30,7 +30,7 @@ const UserPage = () =>
 
     const { tabValue, paginationValue, changeValue } = usePageService();
 
-    const { searchUserData, setSearchUserData, onChange, SearchUser, resetFilter } = useUserFilter(tabValue);
+    const { searchUserData, setSearchUserData, onChange, SearchUser, SearchSuspendUser, resetFilter } = useUserFilter(tabValue);
 
     const { title } = getTablePageTitle("User", tabValue, isAdmin);
 
@@ -55,7 +55,7 @@ const UserPage = () =>
             <CustomTab value={tabValue} changeValue={changeValue} paginationValue={paginationValue} tabLabel={UserTabLabel} paginationOption={PaginationOption} type={"User"}/>
 
             <TableContainer sx={{ marginTop: 5 }} component={Paper}>
-                <UserTabPanel value={tabValue} userData={userData} paginationValue={paginationValue} changeValue={changeValue} setSearchUserData={setSearchUserData} searchUserData={searchUserData}/>
+                <UserTabPanel value={tabValue} userData={userData} paginationValue={paginationValue} changeValue={changeValue} setSearchUserData={setSearchUserData} searchUserData={searchUserData} searchSuspendUser={SearchSuspendUser}/>
             </TableContainer>
         </Box>
     );
