@@ -22,7 +22,11 @@ export const useBookAction = () =>
     const { isAdmin } = useAuthContext();
     const { MutationFeedback, executeMutationAndSync } = useMutation();
 
-    const syncTasks = [() => refreshBooks("AllBook", isAdmin)];
+    const syncTasks = 
+    [
+        () => refreshBooks("AllBook", isAdmin),
+        () => refreshBooks("LoanBook", isAdmin)
+    ];
 
     const CreateBook = async (RequestData: BookRequestData) => 
     {

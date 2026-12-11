@@ -10,7 +10,11 @@ export const useUserAction = () =>
     const { isAdmin, isLoggedIn, isAuthLoading } = useAuthContext();
     const { MutationFeedback, executeMutationAndSync } = useMutation();
 
-    const syncTasks = [() => refreshUsers("AllUser", isAdmin, isLoggedIn, isAuthLoading)];
+    const syncTasks = 
+    [
+        () => refreshUsers("AllUser", isAdmin, isLoggedIn, isAuthLoading), 
+        () => refreshUsers("SuspendUser", isAdmin, isLoggedIn, isAuthLoading)
+    ];
 
     const CreateUser = async (username: string, email:string, password: string, role: string, gender: string, birthDay: string) => 
     {
