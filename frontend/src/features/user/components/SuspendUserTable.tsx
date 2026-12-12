@@ -39,7 +39,7 @@ const SuspendUserTableCell = (propsData: SuspendUserTableCellInterface) =>
         paginatedData.map((data, index) => 
         {
             return(
-                <TableRow key={index} sx={{"&:hover": {backgroundColor: "rgb(230, 230, 230)"}}}>
+                <TableRow key={data.suspendedDetails?._id ?? `${data._id}-${index}`} sx={{"&:hover": {backgroundColor: "rgb(230, 230, 230)"}}}>
                     <TableCell sx={{fontSize: "16px", "&:hover": {cursor: "pointer"}}}>
                         {(paginationPageVariable.paginationValue * (paginationPageVariable.page - 1)) + index + 1}
                     </TableCell>
@@ -65,7 +65,7 @@ const SuspendUserTableCell = (propsData: SuspendUserTableCellInterface) =>
                             <>
                                 <ContentTableCell TableName={TableName} value={value} Information={data}> 
                                     {
-                                        data.status === "Suspend" && data.suspendedDetails?.dueDate 
+                                        data.suspendedDetails?.status === "Suspend" && data.suspendedDetails.dueDate 
                                         ? 
                                         `${getRemainingSuspensionDays(data.suspendedDetails?.dueDate as Date)}`
                                         : 

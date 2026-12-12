@@ -22,11 +22,9 @@ export const useBookAction = () =>
     const { isAdmin } = useAuthContext();
     const { MutationFeedback, executeMutationAndSync } = useMutation();
 
-    const syncTasks = 
-    [
-        () => refreshBooks("AllBook", isAdmin),
-        () => refreshBooks("LoanBook", isAdmin)
-    ];
+    const syncAllBooks = () => refreshBooks("AllBook", isAdmin);
+    const syncLoanBooks = () => refreshBooks("LoanBook", isAdmin);
+    const syncTasks = [syncAllBooks, syncLoanBooks];
 
     const CreateBook = async (RequestData: BookRequestData) => 
     {
@@ -34,7 +32,7 @@ export const useBookAction = () =>
         const result: GetResultInterface = await response.json();
 
         await MutationFeedback(response, result);
-        await executeMutationAndSync(response, syncTasks);
+        await executeMutationAndSync(response, [syncAllBooks]);
     }
 
     const EditBook = async (CompareDataID: BookDataInterfaceForEdit["_id"], updateData: any) => 

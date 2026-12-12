@@ -24,7 +24,7 @@ export const useContactAction = () =>
                 break;
 
             case "Publisher":
-                response = await createContact(type, data.author as string, data.phoneNumber, data.email);
+                response = await createContact(type, data.publisher as string, data.phoneNumber, data.email);
                 break;
 
             default:
@@ -47,7 +47,7 @@ export const useContactAction = () =>
                 break;
 
             case "Publisher":
-                response = await editContact(type, compareData._id, editData.author as string, detectNullData(editData.phoneNumber), detectNullData(editData.email));
+                response = await editContact(type, compareData._id, editData.publisher as string, detectNullData(editData.phoneNumber), detectNullData(editData.email));
                 break;
 
             default:

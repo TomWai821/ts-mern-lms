@@ -10,11 +10,9 @@ export const useUserAction = () =>
     const { isAdmin, isLoggedIn, isAuthLoading } = useAuthContext();
     const { MutationFeedback, executeMutationAndSync } = useMutation();
 
-    const syncTasks = 
-    [
-        () => refreshUsers("AllUser", isAdmin, isLoggedIn, isAuthLoading), 
-        () => refreshUsers("SuspendUser", isAdmin, isLoggedIn, isAuthLoading)
-    ];
+    const syncAllUsers = () => refreshUsers("AllUser", isAdmin, isLoggedIn, isAuthLoading);
+    const syncSuspendUsers = () => refreshUsers("SuspendUser", isAdmin, isLoggedIn, isAuthLoading);
+    const syncTasks = [syncAllUsers, syncSuspendUsers];
 
     const CreateUser = async (username: string, email:string, password: string, role: string, gender: string, birthDay: string) => 
     {
@@ -22,7 +20,7 @@ export const useUserAction = () =>
 
         const result: GetResultInterface = await response.json();
         await MutationFeedback(response, result);
-        await executeMutationAndSync(response, syncTasks);
+        await executeMutationAndSync(response, [syncAllUsers]);
     }
 
     const EditUser = async (CompareDataID: UserResultDataInterface["_id"], username: string, email:string, role: string, gender: string) => 
