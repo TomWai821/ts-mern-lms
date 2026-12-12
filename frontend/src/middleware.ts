@@ -8,7 +8,6 @@ export function middleware(request: NextRequest)
 
     const protectedRoutes = 
     [
-        "/profile",
         "/admin"
     ];
 
@@ -26,7 +25,6 @@ export const config =
 {
     matcher: 
     [
-        "/profile/:path*",
         "/admin/:path*"
     ]
 };
