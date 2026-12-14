@@ -1,9 +1,8 @@
-import { ChangeEvent, useCallback, useEffect, useState } from "react";
+import { ChangeEvent, useCallback, useState } from "react";
 import { useContactContext } from "../../Context/Book/ContactContext";
 import { useDefinitionContext } from "../../Context/Book/DefinitionContext";
 import { fetchFavouriteBookWithFilter, fetchSelfLoanBookWithFilter } from "../contents/selfRecordService";
 import { useSelfBookRecordContext } from "../../Context/Book/SelfBookRecordContext";
-import { useAuthContext } from "../../Context/User/AuthContext";
 import { BookDataInterface, LoanBookInterface } from "../../Model/ResultModel";
 
 
@@ -14,8 +13,7 @@ export const useSelfRecordFilter = (tabValue:number) =>
 {
     const { contact } = useContactContext();
     const { definition } = useDefinitionContext();
-    const { initSelfRecords, refreshSelfRecords, modifySelfRecords } = useSelfBookRecordContext();
-    const { isLoggedIn, isAuthLoading } = useAuthContext();
+    const { refreshSelfRecords, modifySelfRecords } = useSelfBookRecordContext();
 
     const [loanSearchData, setLoanSearchData] = useState(defaultLoanSearchData);
     const [favouriteSearchData, setFavouriteSearchData] = useState(defaultFavouriteSearchData);
@@ -71,16 +69,6 @@ export const useSelfRecordFilter = (tabValue:number) =>
                 break;
         }
     }, [tabValue, refreshSelfRecords])
-
-    useEffect(() =>
-    {
-        if(isAuthLoading) return;
-
-        if(isLoggedIn)
-        {
-            initSelfRecords();
-        }
-    },[isAuthLoading, isLoggedIn, initSelfRecords])
 
     return { searchData, onChange, searchSelfRecord, resetFilter };
 }
