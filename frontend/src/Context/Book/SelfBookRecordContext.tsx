@@ -1,4 +1,4 @@
-import { createContext, FC, useContext, useEffect, useReducer } from "react";
+import { createContext, FC, useCallback, useContext, useReducer } from "react";
 
 import { ChildProps } from "../../Model/ContextAndProviderModel";
 import { LoanBookInterface } from "../../Model/ResultModel";
@@ -52,7 +52,7 @@ export const SelfBookRecordProvider:FC<ChildProps> = ({children}) =>
     const { SelfLoanBook, FavouriteBook } = state;
     const BookRecordForUser = [SelfLoanBook, FavouriteBook];
 
-    const initSelfRecords = async () => 
+    const initSelfRecords = useCallback(async () => 
     {
         const [loanBooks, favouriteBooks] = await Promise.allSettled([fetchSelfLoanRecord(), fetchSelfFavouriteRecord()]);
 
@@ -68,9 +68,9 @@ export const SelfBookRecordProvider:FC<ChildProps> = ({children}) =>
         {
             dispatch({ type: "SET_FAVOURITE_BOOK", payload: favouriteBooksResult });
         }
-    }
+    }, [dispatch]);
 
-    const refreshSelfRecords = async (type:string) =>
+    const refreshSelfRecords = useCallback(async (type:string) =>
     {
         switch(type)
         {
@@ -84,17 +84,12 @@ export const SelfBookRecordProvider:FC<ChildProps> = ({children}) =>
                 dispatch({ type: "SET_FAVOURITE_BOOK", payload: favouriteBooksResult });
                 break;
         }
-    };
+    }, [dispatch]);
 
-    const modifySelfRecords = (action: SelfBookRecordAction) => 
+    const modifySelfRecords = useCallback((action: SelfBookRecordAction) => 
     {
         dispatch(action);
-    }
-
-    useEffect(() => 
-    {
-        initSelfRecords();
-    },[])
+    }, [dispatch]);
 
     return (
         <SelfBookRecordContext.Provider value={{ BookRecordForUser, initSelfRecords, refreshSelfRecords, modifySelfRecords }}>

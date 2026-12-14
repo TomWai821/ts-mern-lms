@@ -40,6 +40,7 @@ const SelfRecordPage = () =>
         if(!isLoggedIn)
         {
             ChangePage('/');
+            return;
         }
         
         initSelfRecords();
