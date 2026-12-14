@@ -7,7 +7,8 @@ import { useAuthContext } from "../../Context/User/AuthContext";
 import { BookDataInterface, LoanBookInterface } from "../../Model/ResultModel";
 
 
-const defaultValue = {bookname: "", status: "All", author: "All", publisher: "All", genre: "All", language: "All"};
+const defaultLoanSearchData = {bookname: "", status: "All"};
+const defaultFavouriteSearchData = {bookname: "", status: "All", author: "All", publisher: "All", genre: "All", language: "All"};
 
 export const useSelfRecordFilter = (tabValue:number) =>
 {
@@ -16,24 +17,26 @@ export const useSelfRecordFilter = (tabValue:number) =>
     const { initSelfRecords, refreshSelfRecords, modifySelfRecords } = useSelfBookRecordContext();
     const { isLoggedIn, isAuthLoading } = useAuthContext();
 
-    const [searchData, setSearchData] = useState(defaultValue);
+    const [loanSearchData, setLoanSearchData] = useState(defaultLoanSearchData);
+    const [favouriteSearchData, setFavouriteSearchData] = useState(defaultFavouriteSearchData);
+    const searchData = tabValue === 0 ? loanSearchData : favouriteSearchData;
 
     const searchSelfRecord = async () => 
     {
         switch(tabValue)
         {
             case 0:
-                const selfLoanBook = await fetchSelfLoanBookWithFilter("Self", searchData.bookname, searchData.status);
+                const selfLoanBook = await fetchSelfLoanBookWithFilter("Self", loanSearchData.bookname, loanSearchData.status);
                 modifySelfRecords({type: "SET_SELF_LOAN_BOOK", payload: selfLoanBook as LoanBookInterface[]});
                 break;
 
             case 1:
-                const genreID = definition[0].find((genre) => genre.genre === searchData.genre)?._id as string;
-                const languageID = definition[1].find((language) => language.language === searchData.language)?._id as string;
+                const genreID = definition[0].find((genre) => genre.genre === favouriteSearchData.genre)?._id as string;
+                const languageID = definition[1].find((language) => language.language === favouriteSearchData.language)?._id as string;
                 
-                const authorID = contact[0].find((author) => author.author === searchData.author)?._id as string;
-                const publisherID = contact[1].find((publisher) => publisher.publisher === searchData.publisher)?._id as string;
-                const favouriteBook = await fetchFavouriteBookWithFilter(searchData.bookname, searchData.status, genreID, languageID, authorID, publisherID);
+                const authorID = contact[0].find((author) => author.author === favouriteSearchData.author)?._id as string;
+                const publisherID = contact[1].find((publisher) => publisher.publisher === favouriteSearchData.publisher)?._id as string;
+                const favouriteBook = await fetchFavouriteBookWithFilter(favouriteSearchData.bookname, favouriteSearchData.status, genreID, languageID, authorID, publisherID);
                 modifySelfRecords({type: "SET_FAVOURITE_BOOK", payload: favouriteBook as BookDataInterface[]});
                 break;
         }
@@ -42,7 +45,15 @@ export const useSelfRecordFilter = (tabValue:number) =>
     const onChange = (event:ChangeEvent<HTMLInputElement>) => 
     {
         const {name, value} = event.target;
-        setSearchData({...searchData, [name]: value});
+
+        if (tabValue === 0)
+        {
+            setLoanSearchData({...loanSearchData, [name]: value});
+        }
+        else
+        {
+            setFavouriteSearchData({...favouriteSearchData, [name]: value});
+        }
     }
 
     const resetFilter = useCallback(() => 
@@ -50,17 +61,15 @@ export const useSelfRecordFilter = (tabValue:number) =>
         switch(tabValue)
         {
             case 0:
-                fetchSelfLoanBookWithFilter("Self", "", "");
+                setLoanSearchData(defaultLoanSearchData);
                 refreshSelfRecords("LoanBook");
                 break;
 
             case 1:
-                fetchFavouriteBookWithFilter("", "All", "All", "All", "All", "All");
+                setFavouriteSearchData(defaultFavouriteSearchData);
                 refreshSelfRecords("FavouriteBook");
                 break;
         }
-
-        setSearchData(defaultValue);
     }, [tabValue, refreshSelfRecords])
 
     useEffect(() =>

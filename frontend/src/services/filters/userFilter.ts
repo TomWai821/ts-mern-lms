@@ -27,7 +27,7 @@ export const useUserFilter = (tabValue:number) =>
             : 
             await fetchSuspendUserWithFilter(searchUserData) as UserResultDataInterface[];
 
-        const actionType = tabValue === 0 ? "SET_SUSPEND_USER": "SET_SUSPEND_USER";
+        const actionType = tabValue === 0 ? "SET_ALL_USER": "SET_SUSPEND_USER";
         modifyUsers({type: actionType, payload: result});
     }
     ,[tabValue, searchUserData, modifyUsers])
