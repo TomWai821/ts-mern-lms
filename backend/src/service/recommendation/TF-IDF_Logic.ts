@@ -30,9 +30,9 @@ const cosineSimilarity = (userVector: number[], bookVector: number[]): number =>
     const dotProduct  = userVector.reduce((sum, a, i) => sum + a * bookVector[i], 0);
 
     // Vector length used for cosine similarity normalisation
-    const userVectorMagnitude  = Math.sqrt(bookVector.reduce((sum, a) => sum + a * a, 0));
+    const userVectorMagnitude = Math.sqrt(userVector.reduce((sum, a) => sum + a * a, 0));
     // Vector length used for cosine similarity normalisation
-    const candidateVectorMagnitude  = Math.sqrt(bookVector.reduce((sum, b) => sum + b * b, 0));
+    const candidateVectorMagnitude = Math.sqrt(bookVector.reduce((sum, b) => sum + b * b, 0));
     
     return userVectorMagnitude && candidateVectorMagnitude ? dotProduct / (userVectorMagnitude * candidateVectorMagnitude) : 0;
 }

@@ -4,12 +4,6 @@ import { Types } from "mongoose";
 import { BookCorpusEntry, calculateTFIDF } from "./TF-IDF_Logic";
 import OpenAI from "openai";
 
-interface AllBooksCorpus
-{
-    id: string;
-    metadata: string;
-}
-
 interface BookMetadata
 {
     id: string;
