@@ -7,10 +7,12 @@ import { displayAsColumn, displayAsRow } from "../../../../../../../Data/Style"
 import { FC } from "react"
 import { GoogleBookDataInterface } from "../../../../../../../Model/ModelForModal";
 import BarcodeField from "../../../../../../../component/UIFragment/BarcodeFIeld";
+import { useAuthContext } from "../../../../../../../Context/User/AuthContext";
 
 const EnrichDataBody:FC<GoogleBookDataInterface> = (GoogleBookDatabody) => 
 {
-    const {externalBookData, RatingAsNumber} = GoogleBookDatabody;
+    const { externalBookData, RatingAsNumber } = GoogleBookDatabody;
+    const { isAdmin } = useAuthContext();
 
     const hasISBN = externalBookData.ISBN_13_Code !== "N/A" || externalBookData.ISBN_10_Code !== "N/A";
 
@@ -32,12 +34,19 @@ const EnrichDataBody:FC<GoogleBookDataInterface> = (GoogleBookDatabody) =>
                 </Box>
 
                 <Typography>Rating Count: {externalBookData.ratingsCount}</Typography>
+                
 
                 <Typography>Categories: {externalBookData.categories}</Typography>
-
-                <Typography>List Price: {externalBookData.listPrice}</Typography>
-
-                <Typography>Retail Price: {externalBookData.retailPrice} (From Google Books)</Typography>
+                {
+                    isAdmin && 
+                    (
+                        <>
+                            <Typography>List Price: {externalBookData.listPrice}</Typography>
+                            
+                            <Typography>Retail Price: {externalBookData.retailPrice} (From Google Books)</Typography>
+                        </>
+                    )
+                }
 
                 { 
                     hasISBN &&
