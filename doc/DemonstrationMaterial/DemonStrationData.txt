@@ -21,10 +21,10 @@ Publisher: O'Reilly Media
 Description: A definitive guide to the modern patterns and paradigms for building scalable, reliable distributed systems. Written by Brendan Burns, co-founder of Kubernetes, this book explores core architectural concepts such as sidecars, adapters, ambassadors, and multi-node patterns. It provides a practical framework for developers to master the complexity of cloud-native environments and microservices orchestration.
 
 ## For loan books to another user (For no scanner gun demo)
-# QR Code Data
+# QR Code Data (Librarian)
 {"userId": "67c7cddaae8c78bf45addf1b", "username": "WhateverAdmin", "type": "library-member"}
 
-# QR Code Data
+# QR Code Data (User)
 {"userId": "6811bf1f813d485651b5bf70", "username": "IamTester", "type": "library-member"}
 
 Remarks:
@@ -35,10 +35,6 @@ Remarks:
 Scenario Simulation: 
 - The QR code data (containing username and authToken) simulates a mobile-to-scanner gun borrowing process
 
-How to Test Without a Scanner:
-- Find Token: Open browser DevTools (F12) > Application > Session Storage (or Cookies)
-- Copy Value: Copy your current authToken and username
-- Simulate Scan: Replace the values in the JSON template above and paste the entire JSON string into the [Target Field] to trigger the process
 
 ---For user page
 # user creation data

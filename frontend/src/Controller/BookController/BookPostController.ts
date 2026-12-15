@@ -49,12 +49,12 @@ const createFormData = (bookCreationData: IBookCreationData) =>
     return formData;
 }
 
-export const createLoanBookRecord = async (bookID:string, loanDate:Date, dueDate:Date, userID?:string) => 
+export const createLoanBookRecord = async (bookID:string, loanDate:Date, dueDate:Date, userId?:string) => 
 {
     const loanBookBody:Record<string, any> =
     {
         ...(bookID && {bookID}),
-        ...(userID && {userID}),
+        ...(userId && {userId}),
         ...(loanDate && {loanDate}),
         ...(dueDate && {dueDate})
     }

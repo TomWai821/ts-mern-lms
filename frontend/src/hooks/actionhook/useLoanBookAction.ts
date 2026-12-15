@@ -27,9 +27,9 @@ export const useLoanBookAction = () =>
         await executeMutationAndSync(response, syncTasks);
     }
 
-    const LoanBookByLibrarian = async (bookID:string, LoanUserAuthToken: string) => 
+    const LoanBookByLibrarian = async (bookID:string, loanUserId: string) => 
     {
-        const response: Response = await loanBook(bookID, LoanUserAuthToken);
+        const response: Response = await loanBook(bookID, loanUserId);
 
         const result: GetResultInterface = await response.json();
         await MutationFeedback(response, result);

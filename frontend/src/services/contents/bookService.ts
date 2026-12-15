@@ -16,12 +16,12 @@ export async function editBook(bookID:string, bookUpdateData: IBookUpdateData)
 }
 
 
-export async function loanBook(bookID:string, userID?:string)
+export async function loanBook(bookID:string, userId?:string)
 {
     const loanDate = GetCurrentDate("Date") as Date
     const dueDate = CalculateDueDate(7);
 
-    return createLoanBookRecord(bookID, loanDate, dueDate, userID);
+    return createLoanBookRecord(bookID, loanDate, dueDate, userId);
 }
 
 
