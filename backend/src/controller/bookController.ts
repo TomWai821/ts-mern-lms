@@ -69,7 +69,6 @@ export const EditBookRecord = async (req: AuthRequest, res: Response) =>
     const editImageData = req.editImageData as EditImageInterface;
     const editBookData = req.body;
     const fileData = req.file;
-    let success = false;
 
     try 
     {
@@ -85,7 +84,7 @@ export const EditBookRecord = async (req: AuthRequest, res: Response) =>
     catch (error) 
     {
         console.error('Error updating book record:', error);
-        return res.status(500).json({ success, error: 'Internal Server Error!' });
+        return res.status(500).json({ success: false, error: 'Internal Server Error!' });
     }
 };
 

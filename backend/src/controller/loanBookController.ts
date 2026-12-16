@@ -58,7 +58,6 @@ export const CreateLoanBookRecord = async (req: AuthRequest, res:Response) =>
 {
     const {userId, bookID, loanDate, dueDate} = req.body;
     const librarianUserID = req.user?._id;
-    let success = false;
     
     try
     {
@@ -74,7 +73,7 @@ export const CreateLoanBookRecord = async (req: AuthRequest, res:Response) =>
     catch(error)
     {
         console.error(`Unhandled error: ${error}`);
-        return res.status(500).json({success, error: "Internal Server Error!" })
+        return res.status(500).json({success: false, error: "Internal Server Error!" })
     }
 }
 
@@ -82,7 +81,6 @@ export const UpdateLoanBookRecord = async (req: AuthRequest, res:Response) =>
 {
     const foundLoanedRecord = req.foundLoanedRecord as BookLoanedInterface;
     const { finesPaid } = req.body;
-    let success = false;
 
     try
     {
@@ -98,7 +96,7 @@ export const UpdateLoanBookRecord = async (req: AuthRequest, res:Response) =>
     catch(error)
     {
         console.error(`Unhandled error: ${error}`);
-        return res.status(500).json({success, error: "Internal Server Error!" })
+        return res.status(500).json({success: false, error: "Internal Server Error!" })
     }
 }
 

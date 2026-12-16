@@ -61,7 +61,6 @@ export const ChangeUserData = async (req: AuthRequest, res: Response) =>
 {
     const foundUser = req.foundUser as UserInterface;
     const updateData = req.updateData as Record<string, any>;
-    let success = false;
 
     try 
     {
@@ -71,7 +70,7 @@ export const ChangeUserData = async (req: AuthRequest, res: Response) =>
     catch (error) 
     {
         console.error(`Unhandled error: ${error}`);
-        res.status(500).json({ success, error: "Internal Server Error!" });
+        res.status(500).json({ success: false, error: "Internal Server Error!" });
     }
 };
 
@@ -164,7 +163,6 @@ export const SuspendUser = async(req: AuthRequest, res: Response) =>
 export const UnsuspendUser = async(req: AuthRequest, res: Response) => 
 {
     const { suspendListID } = req.body;
-    let success = false;
 
     try
     {
@@ -180,7 +178,7 @@ export const UnsuspendUser = async(req: AuthRequest, res: Response) =>
     catch(error)
     {
         console.error(`Unhandled error: ${error}`);
-        res.status(500).json({ success, error: "Internal Server Error!" });
+        res.status(500).json({ success: false, error: "Internal Server Error!" });
     }
     
 }
@@ -213,7 +211,6 @@ export const ModifySuspendListData = async (req: AuthRequest, res:Response) =>
 export const DeleteUser = async (req: AuthRequest, res: Response) => 
 {
     const foundUser = req.foundUser as UserInterface;
-    let success = false;
 
     try 
     {
@@ -224,6 +221,6 @@ export const DeleteUser = async (req: AuthRequest, res: Response) =>
     catch(error)
     {
         console.error(`Unhandled error: ${error}`);
-        res.status(500).json({ success, error: "Internal Server Error!" });
+        res.status(500).json({ success: false, error: "Internal Server Error!" });
     }
 }
