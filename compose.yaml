@@ -38,7 +38,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: development
-    command: npm run dev
+    command: npm run dev --webpack
     environment:
       NODE_ENV: development
       WATCHPACK_POLLING: true
