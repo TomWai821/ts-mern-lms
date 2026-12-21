@@ -41,7 +41,7 @@ This Information Technology Project (ITP) is a library management system enginee
 
 - Notes
     - Administrative CRUD features (Users, Authors, Publishers, Genres, Languages, and Suspension Management) are available but are not the primary focus of this showcase
-    - Initial request may experience a 3–5s delay due to AWS Lambda cold start (dormant environment)
+    - The first request after a period of inactivity may experience additional latency (approximately 5–10 seconds) due to AWS Lambda cold starts
 
 - For a detailed walkthrough and recommended evaluation flow, see:
     - [Live Demo Guide](/doc/Documentation/guide/livedemo-guide.md)
