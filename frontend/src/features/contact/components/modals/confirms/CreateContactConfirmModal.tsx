@@ -1,13 +1,17 @@
 import { FC } from "react"
+
+import { Box, Typography } from "@mui/material";
+import { ModalBodySyntax, ModalRemarkSyntax, ModalSubTitleSyntax } from "../../../../../Data/Style";
+
+import { useContactAction } from "../../../../../hooks/actionhook/useContactAction";
+
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate"
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
+import CreateContextModal from "../actions/CreateContactModal";
+
+import { useModal } from "../../../../../Context/ModalContext";
 import { CreateModalInterface } from "../../../../../Model/ModelForModal"
 import { ContactInterface } from "../../../../../Model/ResultModel";
-import { useModal } from "../../../../../Context/ModalContext";
-import CreateContextModal from "../actions/CreateContactModal";
-import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
-import { ModalBodySyntax, ModalRemarkSyntax, ModalSubTitleSyntax } from "../../../../../Data/Style";
-import { Box, Typography } from "@mui/material";
-import { useContactAction } from "../../../../../hooks/actionhook/useContactAction";
 
 const CreateContactConfirmModal:FC<CreateModalInterface> = (createModalData) => 
 {

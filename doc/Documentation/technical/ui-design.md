@@ -127,7 +127,10 @@ Image 7.2 - Book data modal (Personal Book Recommendation - For Authenticated Us
 Image 7.3 - Book data modal (For Authenticated User)<br>
 
 <img src="../../Image/UILayout/BookInfo_GoogleBook-AuthenicateUser.png" style="width:40%;"/><br>
-Image 7.4 - Book data modal (Google Book - For Authenticated User)<br>
+Image 7.4 - Enrich book data modal (Google Book - For Authenticated User)<br>
+
+<img src="../../Image/UILayout/BookInfo_GoogleBook-Librarian.png" style="width:40%;"/><br>
+Image 7.5 - Enrich book data modal (Google Book - For Librarian)<br>
 
 #### Description
 - Book information dialogs provide context-aware book details based on the user's authentication status and the data source
@@ -135,6 +138,7 @@ Image 7.4 - Book data modal (Google Book - For Authenticated User)<br>
 - Recommendation results include an AI-generated recommendation reason, providing users with personalised insights into why a particular book is suggested
 - Books retrieved from Google Books may include supplementary metadata that is not available in the local library catalogue
 - ISBN information can be displayed in barcode format for easier identification and library operations
+- List Price and Retaiil Price are provided to librarians
 </details>
 
 
@@ -170,7 +174,7 @@ Image 8.5 - Book record Delete Confirmation Modal <br>
 Image 9.1 - Table Cell with buttons
 
 <img src="../../Image/UILayout/DefinitionPage.png" style="width:90%;"/><br>
-Image 9.2 - Chip set
+Image 9.2 - Chip List
 
 #### Description
 - Data is displayed using structured tables with contextual action buttons

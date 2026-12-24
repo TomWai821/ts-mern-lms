@@ -75,7 +75,7 @@ export interface DisplayDataModalInterface
 
 export interface ModalConfirmButtonInterface
 {
-    clickEvent:() => void;
+    clickEvent:() => Promise<void>;
     name:string;
     buttonType:string;
 }

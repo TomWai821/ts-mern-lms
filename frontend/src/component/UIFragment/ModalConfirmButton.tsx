@@ -1,14 +1,36 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import { Button } from "@mui/material";
 
 import { ModalConfirmButtonInterface } from "../../Model/ModelForModal";
 import { DeleteButton } from "../../Data/Style";
 
+const useButtonPending = (clickEvent:() => Promise<void>) =>
+{
+    const [isPending, setIsPending] = useState<boolean>(false);
+
+    const handleButtonPending = async () =>
+    {
+        setIsPending(true);
+
+        try 
+        {
+            await clickEvent();
+        } 
+        finally 
+        {
+            setIsPending(false);
+        }
+    }
+
+    return { isPending, handleButtonPending };
+}
+
 const ModalConfirmButton:FC<ModalConfirmButtonInterface> = (modalConfirmButtonData) => 
 {
-
     const {clickEvent, name, buttonType} = modalConfirmButtonData;
 
+    const { isPending, handleButtonPending } = useButtonPending(clickEvent);
+    
     const syntaxDetection = (buttonType:string) =>
     {
         switch(buttonType)
@@ -22,7 +44,9 @@ const ModalConfirmButton:FC<ModalConfirmButtonInterface> = (modalConfirmButtonDa
     }
 
     return(
-        <Button variant='contained' sx={syntaxDetection(buttonType)} onClick={clickEvent}>{name}</Button>
+        <Button variant='contained' sx={syntaxDetection(buttonType)} onClick={handleButtonPending} disabled={isPending}>
+            {name}
+        </Button>
     );
 }
 
