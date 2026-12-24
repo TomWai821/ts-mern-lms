@@ -1,5 +1,5 @@
-import { FC, JSX, useContext, useMemo } from "react"
-import { Avatar, Box, Button, Typography } from "@mui/material";
+import { FC, ReactElement, useMemo } from "react"
+import { Avatar, Box, Typography } from "@mui/material";
 
 // Template
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate";
@@ -24,6 +24,7 @@ import { useContactContext } from "../../../../../Context/Book/ContactContext";
 import { useDefinitionContext } from "../../../../../Context/Book/DefinitionContext";
 import ExpandableTypography from "../../../../../component/UIFragment/ExpandableTypography";
 import { useBookAction } from "../../../../../hooks/actionhook/useBookAction";
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
 
 
 const useDataComparingHandler = (CompareData: BookDataInterfaceForEdit, EditData: BookDataInterfaceForEdit) => 
@@ -32,7 +33,7 @@ const useDataComparingHandler = (CompareData: BookDataInterfaceForEdit, EditData
 
     const differences = useMemo(() =>
     {
-        let differences: JSX.Element[] = [];
+        let differences: ReactElement[] = [];
         const ignoreList = ["imageUrl", "filename", "description"]
     
         for (const key in CompareData)
@@ -129,7 +130,8 @@ const EditBookConfirmModal:FC<EditModalInterface> = (editModalData) =>
                 {differences}
                 <Typography sx={ModalRemarkSyntax}>Please ensure this information is correct</Typography>
             </Box>
-            <Button variant='contained' onClick={() => EditBook(CompareData._id, updateData)}>Yes</Button>
+            
+            <ModalConfirmButton clickEvent={() => EditBook(CompareData._id, updateData)} name={"Yes"} buttonType={""}/>
         </ModalTemplate>
 
     );

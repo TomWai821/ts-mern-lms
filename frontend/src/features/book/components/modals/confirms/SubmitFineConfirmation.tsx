@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 import { ModalBodySyntax, ModalSubTitleSyntax } from "../../../../../Data/Style";
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate";
@@ -10,6 +10,7 @@ import { LoanBookInterface } from "../../../../../Model/ResultModel";
 
 import { getOverdueDays } from "../../../../../Controller/OtherController";
 import { useLoanBookAction } from "../../../../../hooks/actionhook/useLoanBookAction";
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
 
 const SubmitFinesConfirmModal:FC<ReturnBookInterface> = (returnBookModalData) => 
 {
@@ -26,7 +27,8 @@ const SubmitFinesConfirmModal:FC<ReturnBookInterface> = (returnBookModalData) =>
                 <Typography>OverDue: {getOverdueDays(Data.dueDate as string , data.returnDate as string)} days</Typography>
                 <Typography>Total: HKD${Data.fineAmount} </Typography>
             </Box>
-            <Button variant='contained' onClick={() => ReturnBook(Data, "Paid")}>Yes</Button>
+            
+            <ModalConfirmButton clickEvent={() => ReturnBook(Data, "Paid")} name={"Yes"} buttonType={""}/>
         </ModalTemplate>
     )
 }

@@ -12,6 +12,7 @@ import LoanBookConfirmationModal from "./LoanBookConfirmationModal";
 import ExpandableTypography from "../../../../../component/UIFragment/ExpandableTypography";
 import { useLoanBookAction } from "../../../../../hooks/actionhook/useLoanBookAction";
 import { QRCodePayload } from "../../../../profile/components/modals/DisplayQRCodeModal";
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
 
 
 const UserLoanBookConfirmationModal:FC<UserLoanBookModalBodyInterface> = (LoanBookData) => 
@@ -68,7 +69,8 @@ const UserLoanBookConfirmationModal:FC<UserLoanBookModalBodyInterface> = (LoanBo
                      </Box>
                  </Box>
             </Box>
-            <Button variant='contained' onClick={() => LoanBookByLibrarian(_id, handleScanData().userId)}>Yes</Button>
+            
+            <ModalConfirmButton clickEvent={() => LoanBookByLibrarian(_id, handleScanData().userId)} name={"Yes"} buttonType={""}/>
         </ModalTemplate>
     )
 }

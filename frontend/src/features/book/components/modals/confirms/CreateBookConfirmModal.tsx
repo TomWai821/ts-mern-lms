@@ -1,5 +1,5 @@
-import { FC, useContext } from "react"
-import { Avatar, Box, Button, Typography } from "@mui/material"
+import { FC } from "react"
+import { Avatar, Box, Typography } from "@mui/material"
 
 // Template
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate"
@@ -17,6 +17,7 @@ import { useDefinitionContext } from "../../../../../Context/Book/DefinitionCont
 import { useContactContext } from "../../../../../Context/Book/ContactContext"
 import ExpandableTypography from "../../../../../component/UIFragment/ExpandableTypography"
 import { useBookAction } from "../../../../../hooks/actionhook/useBookAction"
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton"
 
 
 const useBookDataHandler = (book: CreateBookModalInterface["book"], imageData: CreateBookModalInterface["imageData"]) => 
@@ -97,8 +98,8 @@ const CreateBookConfirmModal:FC<CreateModalInterface> = ({...bookData}) =>
                 </Box>
                 <Typography sx={ModalRemarkSyntax}>Please ensure this information is correct</Typography>
             </Box>
-
-            <Button variant="contained" onClick={() => CreateBook(RequestData)}>Yes</Button>
+            
+            <ModalConfirmButton clickEvent={() => CreateBook(RequestData)} name={"Yes"} buttonType={""}/>
         </ModalTemplate>
     )
 }

@@ -1,6 +1,6 @@
 /*
 import { Routes, Route } from "react-router-dom"
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, ReactElement } from "react"
 
 // Another Pages
 const MainPage = lazy(() => import("../../app/main-pages/MainPage"));
@@ -13,7 +13,7 @@ const DefinitionPage = lazy(() => import("../../features/definition/pages/Defini
 const SelfLoanRecordPage = lazy(() => import("../../app/self-records/page"));
 const ContactPage = lazy(() => import("../../app/contact/page"));
 
-const RouteMap : Record<string, JSX.Element> = 
+const RouteMap : Record<string, ReactElement> = 
 {
     "/": <MainPage/>,
     "/login": <LoginPage/>,

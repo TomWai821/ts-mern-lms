@@ -1,5 +1,5 @@
 import { ChangeEvent, FC, Fragment, useContext, useState } from "react";
-import { Avatar, Box, Button, MenuItem, TextField, Typography } from "@mui/material";
+import { Avatar, Box, MenuItem, TextField, Typography } from "@mui/material";
 
 import { BookImageFormat, displayAsRow, ModalBodySyntax, ModalSubTitleSyntax } from "../../../../../Data/Style";
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate";
@@ -11,6 +11,7 @@ import { LoanBookInterface } from "../../../../../Model/ResultModel";
 
 import { useAuthContext } from "../../../../../Context/User/AuthContext";
 import { useLoanBookAction } from "../../../../../hooks/actionhook/useLoanBookAction";
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
 
 
 const useFinesStateHandler = (Data: LoanBookInterface) => 
@@ -92,7 +93,8 @@ const ReturnBookConfirmModal:FC<ReturnBookInterface> = (returnBookModalData) =>
                 </Box>
 
             </Box>
-            <Button variant='contained' onClick={() => ReturnBook(data, finesPaid)}>Return</Button>
+            
+            <ModalConfirmButton clickEvent={() => ReturnBook(data, finesPaid)} name={"Return"} buttonType={""}/>
         </ModalTemplate>
     )
 }

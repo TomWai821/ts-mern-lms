@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { Box, Button,  Typography} from '@mui/material';
+import { Box, Typography} from '@mui/material';
 
 // Template
 import ModalTemplate from '../../../../../component/Templates/ModalTemplate';
@@ -11,6 +11,7 @@ import { BookDataInterfaceForDelete } from '../../../../../Model/BookTableModel'
 // Data (CSS Syntax)
 import { DeleteButton, ModalBodySyntax, ModalSubTitleSyntax } from '../../../../../Data/Style';
 import { useBookAction } from '../../../../../hooks/actionhook/useBookAction';
+import ModalConfirmButton from '../../../../../component/UIFragment/ModalConfirmButton';
 
 
 const DeleteBookModal:FC<BookDataInterfaceForDelete> = ({...bookData}) => 
@@ -41,8 +42,7 @@ const DeleteBookModal:FC<BookDataInterfaceForDelete> = ({...bookData}) =>
             </Box>
 
             <DeleteTypography/>
-            <Button variant='contained' sx={{...DeleteButton}} onClick={() => DeleteBook(bookID)}>Yes</Button>
-              
+            <ModalConfirmButton clickEvent={() => DeleteBook(bookID)} name={"Yes"} buttonType={"Important"}/>
         </ModalTemplate>
     );
 }

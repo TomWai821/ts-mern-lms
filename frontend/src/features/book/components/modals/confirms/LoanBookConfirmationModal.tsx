@@ -1,5 +1,5 @@
 import { ChangeEvent, FC, useContext, useState } from "react";
-import { Box, Button, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Tab, Tabs, Typography } from "@mui/material";
 import ModalTemplate from "../../../../../component/Templates/ModalTemplate";
 
 import { ModalBodySyntax, ModalSubTitleSyntax } from "../../../../../Data/Style";
@@ -17,6 +17,7 @@ import UserLoanModalBody from "./ModalBody/UserLoanModalBody";
 import UserLoanBookConfirmationModal from "./UserLoanBookConfirmModal";
 import { useLoanBookAction } from "../../../../../hooks/actionhook/useLoanBookAction";
 import { AlertContext } from "../../../../../Context/AlertContext";
+import ModalConfirmButton from "../../../../../component/UIFragment/ModalConfirmButton";
 
 const usePageConfigHandler = (tabValue: number) => 
 {
@@ -76,11 +77,11 @@ const LoanBookConfirmationModal:FC<LoanBookModalInterface> = (LoanBookData) =>
     const { handleOpen } = useModal();
     const alertContext = useContext(AlertContext);
 
-    const handleConfirm = () =>
+    const handleConfirm = async () =>
     {
         if (TabValue === 0)
         {
-            void SelfLoanBook(_id);
+            await SelfLoanBook(_id);
             return;
         }
 
@@ -122,11 +123,8 @@ const LoanBookConfirmationModal:FC<LoanBookModalInterface> = (LoanBookData) =>
                 </CustomTabPanel>
                
             </Box>
-            <Button variant='contained' sx={{ marginRight: '10px' }} 
-                onClick={handleConfirm}
-            >
-                {setConfirmButtonName[TabValue]}
-            </Button>
+
+            <ModalConfirmButton clickEvent={handleConfirm} name={setConfirmButtonName[TabValue]} buttonType={""}/>
         </ModalTemplate>
     )
 }
