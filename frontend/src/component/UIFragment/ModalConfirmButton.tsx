@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 import { ModalConfirmButtonInterface } from "../../Model/ModelForModal";
 import { DeleteButton } from "../../Data/Style";
 
-const minimumPendingDuration = 2000;
+const minimumPendingDuration = 3000;
 
 const useButtonPending = (clickEvent:() => void | Promise<void>) =>
 {
