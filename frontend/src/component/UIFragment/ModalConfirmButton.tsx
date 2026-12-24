@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 import { ModalConfirmButtonInterface } from "../../Model/ModelForModal";
 import { DeleteButton } from "../../Data/Style";
 
-const minimumPendingDuration = 3000;
+const minimumPendingDuration = 2000;
 
 const useButtonPending = (clickEvent:() => void | Promise<void>) =>
 {
@@ -22,7 +22,7 @@ const useButtonPending = (clickEvent:() => void | Promise<void>) =>
         finally 
         {
             const remainingPendingTime = minimumPendingDuration - (Date.now() - pendingStartedAt);
-            
+
             if (remainingPendingTime > 0)
             {
                 await new Promise<void>((resolve) => setTimeout(resolve, remainingPendingTime));
