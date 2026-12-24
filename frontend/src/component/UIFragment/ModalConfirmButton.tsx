@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 import { ModalConfirmButtonInterface } from "../../Model/ModelForModal";
 import { DeleteButton } from "../../Data/Style";
 
-const useButtonPending = (clickEvent:() => Promise<void>) =>
+const useButtonPending = (clickEvent:() => void | Promise<void>) =>
 {
     const [isPending, setIsPending] = useState<boolean>(false);
 
