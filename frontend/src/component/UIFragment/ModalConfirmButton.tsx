@@ -4,12 +4,15 @@ import { Button } from "@mui/material";
 import { ModalConfirmButtonInterface } from "../../Model/ModelForModal";
 import { DeleteButton } from "../../Data/Style";
 
+const minimumPendingDuration = 3000;
+
 const useButtonPending = (clickEvent:() => void | Promise<void>) =>
 {
     const [isPending, setIsPending] = useState<boolean>(false);
 
     const handleButtonPending = async () =>
     {
+        const pendingStartedAt = Date.now();
         setIsPending(true);
 
         try 
@@ -18,6 +21,12 @@ const useButtonPending = (clickEvent:() => void | Promise<void>) =>
         } 
         finally 
         {
+            const remainingPendingTime = minimumPendingDuration - (Date.now() - pendingStartedAt);
+            
+            if (remainingPendingTime > 0)
+            {
+                await new Promise<void>((resolve) => setTimeout(resolve, remainingPendingTime));
+            }
             setIsPending(false);
         }
     }
@@ -27,7 +36,7 @@ const useButtonPending = (clickEvent:() => void | Promise<void>) =>
 
 const ModalConfirmButton:FC<ModalConfirmButtonInterface> = (modalConfirmButtonData) => 
 {
-    const {clickEvent, name, buttonType} = modalConfirmButtonData;
+    const { clickEvent, name, buttonType } = modalConfirmButtonData;
 
     const { isPending, handleButtonPending } = useButtonPending(clickEvent);
     
