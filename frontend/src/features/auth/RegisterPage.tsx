@@ -15,6 +15,7 @@ import { RegisterModel } from '../../Model/InputFieldModel';
 import { PageItemToCenter, PageTitleSyntax } from '../../Data/Style';
 import { RegisterField } from '../../Data/TextFieldsData';
 import { useAuthAction } from '../../hooks/actionhook/useAuthAction'
+import ModalConfirmButton from '../../component/UIFragment/ModalConfirmButton';
 
 interface ICredentials
 {
@@ -46,7 +47,7 @@ const useCredentialsValidator = (Credentials: ICredentials) =>
     const [errors, setErrors] = useState({email: "", username: "", password: "", birthDay: ""});
     const [helperTexts, setHelperText] = useState({email: "", username: "", password: "", birthDay: ""});
 
-    const handleDataValidate = async (event: FormEvent) => 
+    const handleDataValidate = async () => 
     {
         let validationPassed = true;
         const newErrors = { ...errors };
@@ -70,14 +71,13 @@ const useCredentialsValidator = (Credentials: ICredentials) =>
 
         if(validationPassed)
         {
-            handleRegister(event);
+            handleRegister();
         } 
     }
 
 
-    const handleRegister = async (event: FormEvent) =>
+    const handleRegister = async () =>
     {
-        event.preventDefault();
         await UserRegister(Credentials);
         setIsSubmitted(false);
     };
@@ -119,7 +119,7 @@ const RegisterPage = () =>
                         </TextField>
                     </FormControl>
 
-                    <Button variant='contained' onClick={handleDataValidate}>Register</Button>
+                    <ModalConfirmButton clickEvent={handleDataValidate} name={"Register"} buttonType={""}/>
                 </CardContent>
             </Card>
         </Box>

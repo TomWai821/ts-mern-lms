@@ -38,6 +38,7 @@ const EditDefinitionConfirmModal:FC<EditModalInterface>  = (data) =>
         const editValues = editData as DefinitionInterface;
         const compareValues = compareData as DefinitionInterface;
         const newDifferences = [];
+
         for(const key in editValues)
         {
             if(editValues[key as keyof DefinitionInterface] !== compareValues[key as keyof DefinitionInterface])
@@ -46,6 +47,7 @@ const EditDefinitionConfirmModal:FC<EditModalInterface>  = (data) =>
                 newDifferences.push(`${capitalizedKey}: ${compareValues[key as keyof DefinitionInterface]} -> ${editValues[key as keyof DefinitionInterface]}`);
             }
         }
+        
         return newDifferences;
     }, [editData, compareData]);
     

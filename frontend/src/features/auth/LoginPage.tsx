@@ -1,13 +1,11 @@
 "use client";
-import { FormEvent, ChangeEvent, useState, useContext } from 'react';
+import { ChangeEvent, useState } from 'react';
 
 import { Box, Button, Card, CardContent, FormControl, TextField, Typography, Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 
 // Models
 import { LoginModel } from '../../Model/InputFieldModel';
 
-// Context
-import { AlertContext } from '../../Context/AlertContext';
 
 // Another Useful Function
 import { DataValidateField } from '../../Controller/ValidateController'
@@ -16,6 +14,7 @@ import { DataValidateField } from '../../Controller/ValidateController'
 import { PageItemToCenter, PageTitleSyntax } from '../../Data/Style';
 import { LoginField } from '../../Data/TextFieldsData';
 import { useAuthAction } from '../../hooks/actionhook/useAuthAction';
+import ModalConfirmButton from '../../component/UIFragment/ModalConfirmButton';
 
 interface ICredentials
 {
@@ -45,7 +44,7 @@ const useCredentialsValidator = (Credentials: ICredentials) =>
     const [errors, setErrors] = useState({email: "", password: ""});
     const [helperTexts, setHelperText] = useState({email: "", password: ""});
 
-    const handleDataValidate = async (event: FormEvent) => 
+    const handleDataValidate = async () => 
     {
         let validationPassed = true;
         const newErrors = { ...errors };
@@ -74,13 +73,12 @@ const useCredentialsValidator = (Credentials: ICredentials) =>
 
         if(validationPassed)
         {
-            handleLogin(event);
+            handleLogin();
         } 
     };
 
-    const handleLogin = async (event: FormEvent) =>
+    const handleLogin = async () =>
     {
-        event.preventDefault();
         await UserLogin(Credentials);
         setIsSubmitted(false);
     };
@@ -117,7 +115,8 @@ const LoginPage = () =>
                             label="Remember me in 7 days"
                         />
                     </FormGroup>
-                    <Button variant="contained" onClick={handleDataValidate}>Login</Button>
+
+                    <ModalConfirmButton clickEvent={handleDataValidate} name={"Login"} buttonType={""}/>
                 </CardContent>
             </Card>
         </Box>
